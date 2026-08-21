@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
-
-import 'pages/account_page.dart';
-import 'pages/login_page.dart';
+import 'package:ui_ecommerce/pages/account_page.dart';
+import 'package:ui_ecommerce/pages/cart_page.dart';
+import 'package:ui_ecommerce/pages/home_page.dart';
+import 'package:ui_ecommerce/pages/login_page.dart';
+import 'package:ui_ecommerce/pages/list_chat.dart';
+import 'package:ui_ecommerce/pages/detail_chat.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,19 +13,19 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primarySwatch: Colors.blue
-      ),
-      initialRoute: 'LoginPage',
+      initialRoute: '/',
       routes: {
-        'LoginPage': (context) => const LoginPage(),
-        'AccountPage': (context) => const AccountPage(),
+        '/': (context) => const LoginPage(),
+        'cartPage': (context) => const CartPage(),
+        'accountPage': (context) => const AccountPage(),
+        'loginPage': (context) => const LoginPage(),
+        'ListChat': (context) => const ChatListPage(),
+        'DetailChat': (context) => ChatScreen(contactName: 'Nike Official'),
+
       },
     );
   }

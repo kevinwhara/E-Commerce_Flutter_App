@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'home_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -8,64 +9,36 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  bool _isPasswordVisible = false;
-
-  final _formkey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _buildHeader(),
-              const SizedBox(height: 20),
-              Form(
-                key: _formkey,
-                child: Column(
-                  children: [
-                    _buildEmailField(),
-                    const SizedBox(height: 10),
-                    _buildPasswordField(),
-                    const SizedBox(height: 20),
-                    _buildLoginButton(),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
   }
 
   Widget _buildHeader() {
-    return Column(
+    return const Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Image.network(
-          'https://media.licdn.com/dms/image/v2/D4D0BAQHUlyzEV6vaoA/company-logo_200_200/company-logo_200_200/0/1737423127648/spheredev_logo?e=1787788800&v=beta&t=DJBevl6ybBSgm1SdeoGV-5xebhOkbVc25Cmgqi9lzkY',
-          width: 100,
-          height: 100,
-        ),
-        const SizedBox(height: 20),
-        const Text(
+        Text(
           'Welcome Back!',
           style: TextStyle(
             fontSize: 32,
             fontWeight: FontWeight.bold,
-            color: Colors.red,
+            color: Color(0xFF4C53A5),
           ),
         ),
-        const SizedBox(height: 5),
-        const Text(
-          'Please sign in to continue',
-          style: TextStyle(fontSize: 16, color: Colors.grey),
+        SizedBox(height: 10),
+        Text(
+          'Login to continue',
+          style: TextStyle(
+            fontSize: 18,
+            color: Color(0xFF4C53A5),
+          ),
         ),
       ],
     );
@@ -74,17 +47,19 @@ class _LoginPageState extends State<LoginPage> {
   Widget _buildEmailField() {
     return TextFormField(
       controller: _emailController,
-      decoration: const InputDecoration(
+      decoration: InputDecoration(
         labelText: 'Email',
-        border: OutlineInputBorder(),
-        prefixIcon: Icon(Icons.email, color: Colors.red),
+        prefixIcon: const Icon(Icons.email, color: Color(0xFF4C53A5)),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
       ),
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return 'Please enter your email';
+          return 'Email tidak boleh kosong';
         }
-        if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-          return 'Please enter a valid email address';
+        if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
+          return 'Format email tidak valid';
         }
         return null;
       },
@@ -94,51 +69,87 @@ class _LoginPageState extends State<LoginPage> {
   Widget _buildPasswordField() {
     return TextFormField(
       controller: _passwordController,
-      obscureText: !_isPasswordVisible,
       decoration: InputDecoration(
         labelText: 'Password',
-        border: const OutlineInputBorder(),
-        prefixIcon: const Icon(Icons.lock, color: Colors.red),
-        suffixIcon: IconButton(
-          icon: Icon(
-            _isPasswordVisible ? Icons.visibility : Icons.visibility_off,
-          ),
-          onPressed: () {
-            setState(() {
-              _isPasswordVisible = !_isPasswordVisible;
-            });
-          },
+        prefixIcon: const Icon(Icons.lock, color: Color(0xFF4C53A5)),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
         ),
       ),
+      obscureText: true,
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return 'Please enter your password';
+          return 'Password tidak boleh kosong';
         }
-
         if (value.length < 6) {
-          return 'Password must be at least 6 characters long';
+          return 'Password minimal 6 karakter';
         }
-
         return null;
       },
     );
   }
 
-  Widget _buildLoginButton() {
+  Widget _buildLoginButton(BuildContext context) {
     return ElevatedButton(
       onPressed: () {
-        if (_formkey.currentState!.validate()) {
-          Navigator.pushNamed(context, 'AccountPage');
+        if (_formKey.currentState!.validate()) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const Homepage()),
+          );
         }
       },
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.red,
-        minimumSize: const Size(double.infinity, 50),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        backgroundColor: const Color(0xFF4C53A5),
+        padding: const EdgeInsets.symmetric(horizontal: 80, vertical: 15),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(30),
+        ),
       ),
       child: const Text(
         'Login',
-        style: TextStyle(fontSize: 18, color: Colors.white),
+        style: TextStyle(color: Colors.white, fontSize: 18),
+      ),
+    );
+  }
+
+  Widget _buildSignupLink(BuildContext context) {
+    return TextButton(
+      onPressed: () {
+        Navigator.pushNamed(context, '/');
+      },
+      child: const Text(
+        "Don't have an account? Sign Up",
+        style: TextStyle(color: Color(0xFF4C53A5)),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF5F5F5),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildHeader(),
+                const SizedBox(height: 40),
+                _buildEmailField(),
+                const SizedBox(height: 20),
+                _buildPasswordField(),
+                const SizedBox(height: 30),
+                _buildLoginButton(context),
+                const SizedBox(height: 20),
+                _buildSignupLink(context),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
