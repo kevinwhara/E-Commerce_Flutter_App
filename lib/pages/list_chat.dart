@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'detail_chat.dart';
 
 class ChatListPage extends StatelessWidget {
   const ChatListPage({super.key});
@@ -12,13 +11,15 @@ class ChatListPage extends StatelessWidget {
         'name': 'Bakso Bakar',
         'message': 'Segera Memesan Sebelum Kehabisan.',
         'time': '12:30',
-        'avatar': 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=200&q=80', // Contoh URL Network Image
+        'avatar':
+            'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=200&q=80', // Contoh URL Network Image
       },
       {
         'name': 'Nasi Padang',
         'message': 'Hallo, Selamat Datang Di Warung Nasi Padang.',
         'time': '12:05',
-        'avatar': 'https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=200&q=80', // Contoh URL Network Image
+        'avatar':
+            'https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=200&q=80', // Contoh URL Network Image
       },
     ];
 
@@ -35,17 +36,15 @@ class ChatListPage extends StatelessWidget {
         ),
         backgroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Color(0xFF4C53A5)),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.search),
-            onPressed: () {},
-          ),
-        ],
+        actions: [IconButton(icon: const Icon(Icons.search), onPressed: () {})],
       ),
       body: Column(
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 19.0, vertical: 8.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 19.0,
+              vertical: 8.0,
+            ),
             color: Colors.white,
             child: Row(
               children: [
@@ -64,15 +63,13 @@ class ChatListPage extends StatelessWidget {
                   onPressed: () {},
                   child: const Text(
                     'Belum Dibaca',
-                    style: TextStyle(
-                      color: Color.fromRGBO(255, 114, 123, 1),
-                    ),
+                    style: TextStyle(color: Color.fromRGBO(255, 114, 123, 1)),
                   ),
                 ),
               ],
             ),
           ),
-          
+
           Expanded(
             child: ListView.builder(
               itemCount: chats.length,
@@ -95,7 +92,10 @@ class ChatListPage extends StatelessWidget {
                     children: [
                       Text(
                         chat['time']!,
-                        style: const TextStyle(color: Colors.grey, fontSize: 12),
+                        style: const TextStyle(
+                          color: Colors.grey,
+                          fontSize: 12,
+                        ),
                       ),
                       if (index == 0)
                         Container(
@@ -113,14 +113,7 @@ class ChatListPage extends StatelessWidget {
                     ],
                   ),
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ChatScreen(
-                          contactName: chat['name']!,
-                        ),
-                      ),
-                    );
+                    Navigator.pushNamed(context, '/chat/detail');
                   },
                 );
               },

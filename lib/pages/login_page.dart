@@ -35,10 +35,7 @@ class _LoginPageState extends State<LoginPage> {
         SizedBox(height: 10),
         Text(
           'Login to continue',
-          style: TextStyle(
-            fontSize: 18,
-            color: Color(0xFF4C53A5),
-          ),
+          style: TextStyle(fontSize: 18, color: Color(0xFF4C53A5)),
         ),
       ],
     );
@@ -50,9 +47,7 @@ class _LoginPageState extends State<LoginPage> {
       decoration: InputDecoration(
         labelText: 'Email',
         prefixIcon: const Icon(Icons.email, color: Color(0xFF4C53A5)),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
       ),
       validator: (value) {
         if (value == null || value.isEmpty) {
@@ -72,9 +67,7 @@ class _LoginPageState extends State<LoginPage> {
       decoration: InputDecoration(
         labelText: 'Password',
         prefixIcon: const Icon(Icons.lock, color: Color(0xFF4C53A5)),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
       ),
       obscureText: true,
       validator: (value) {
@@ -102,9 +95,7 @@ class _LoginPageState extends State<LoginPage> {
       style: ElevatedButton.styleFrom(
         backgroundColor: const Color(0xFF4C53A5),
         padding: const EdgeInsets.symmetric(horizontal: 80, vertical: 15),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       ),
       child: const Text(
         'Login',
@@ -116,7 +107,7 @@ class _LoginPageState extends State<LoginPage> {
   Widget _buildSignupLink(BuildContext context) {
     return TextButton(
       onPressed: () {
-        Navigator.pushNamed(context, '/');
+        Navigator.pushReplacementNamed(context, '/');
       },
       child: const Text(
         "Don't have an account? Sign Up",

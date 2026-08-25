@@ -14,7 +14,7 @@ class _ChatScreenState extends State<ChatScreen> {
     {'text': 'Hallo', 'isMe': true, 'time': '12:55'},
     {'text': 'Ada yang bisa dibantu?', 'isMe': false, 'time': '13:00'},
   ];
-  
+
   final TextEditingController _controller = TextEditingController();
 
   String _formatCurrentTime() {
@@ -56,7 +56,7 @@ class _ChatScreenState extends State<ChatScreen> {
         children: [
           Expanded(
             child: ListView.builder(
-              reverse: true, 
+              reverse: true,
               itemCount: messages.length,
               itemBuilder: (context, index) {
                 final message = messages[messages.length - index - 1];
@@ -106,7 +106,7 @@ class _ChatScreenState extends State<ChatScreen> {
               },
             ),
           ),
-          
+
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Row(

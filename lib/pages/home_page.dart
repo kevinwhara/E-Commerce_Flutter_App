@@ -1,146 +1,175 @@
 import 'package:flutter/material.dart';
-import 'package:curved_navigation_bar/curved_navigation_bar.dart';
-import 'package:ui_ecommerce/pages/account_page.dart';
-import 'package:ui_ecommerce/pages/cart_page.dart';
-import 'package:ui_ecommerce/widgets/CategoriesWidget.dart';
-import 'package:ui_ecommerce/widgets/HomeAppBar.dart';
-import 'package:ui_ecommerce/widgets/ItemsWidget.dart';
+import '../core/theme/app_theme.dart';
+import '../widgets/CategoriesWidget.dart';
+import '../widgets/HomeAppBar.dart';
+import '../widgets/ItemsWidget.dart';
+import 'account_page.dart';
+import 'cart_page.dart';
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
-
   @override
   State<Homepage> createState() => _HomepageState();
 }
 
 class _HomepageState extends State<Homepage> {
-  int _currentIndex = 0;
-  final PageController _pageController = PageController();
+  int index = 0;
+  final search = TextEditingController();
+  String? category;
+  @override
+  void dispose() {
+    search.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
-      body: PageView(
-        controller: _pageController,
-        onPageChanged: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        children: const [HomePageContent(), CartPage(), AccountPage()],
+    final pages = [
+      _HomeContent(
+        search: search,
+        category: category,
+        onCategory: (value) => setState(() => category = value),
       ),
-      bottomNavigationBar: CurvedNavigationBar(
-        backgroundColor: Colors.transparent,
-        height: 70,
-        color: const Color(0xFF4C53A5),
-        index: _currentIndex,
-        items: const [
-          Icon(Icons.home, size: 30, color: Colors.white),
-          Icon(Icons.shopping_cart, size: 30, color: Colors.white),
-          Icon(Icons.account_circle_sharp, size: 30, color: Colors.white),
+      const CartPage(),
+      const AccountPage(),
+    ];
+    return Scaffold(
+      body: IndexedStack(index: index, children: pages),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: index,
+        onDestinationSelected: (value) => setState(() => index = value),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.shopping_bag_outlined),
+            selectedIcon: Icon(Icons.shopping_bag),
+            label: 'Cart',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
         ],
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-            _pageController.jumpToPage(index);
-          });
-        },
       ),
     );
   }
 }
 
-class HomePageContent extends StatelessWidget {
-  const HomePageContent({super.key});
-
+class _HomeContent extends StatefulWidget {
+  const _HomeContent({
+    required this.search,
+    required this.category,
+    required this.onCategory,
+  });
+  final TextEditingController search;
+  final String? category;
+  final ValueChanged<String> onCategory;
   @override
-  Widget build(BuildContext context) {
-    return ListView(
+  State<_HomeContent> createState() => _HomeContentState();
+}
+
+class _HomeContentState extends State<_HomeContent> {
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    child: ListView(
+      padding: const EdgeInsets.only(bottom: AppSpacing.lg),
       children: [
         const HomeAppBar(),
-        Container(
-          padding: const EdgeInsets.only(top: 15),
-          decoration: const BoxDecoration(
-            color: Color(0xFFEDFCF2),
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(35),
-              topRight: Radius.circular(35),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          child: TextField(
+            controller: widget.search,
+            onChanged: (_) => setState(() {}),
+            decoration: const InputDecoration(
+              hintText: 'Cari produk atau kategori',
+              prefixIcon: Icon(Icons.search),
+              suffixIcon: Icon(Icons.tune),
             ),
           ),
-          child: Column(
-            children: [
-              // Search Bar
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 15),
-                padding: const EdgeInsets.symmetric(horizontal: 15),
-                height: 50,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: TextFormField(
-                        decoration: const InputDecoration(
-                          border: InputBorder.none,
-                          hintText: "Search here...",
+        ),
+        const SizedBox(height: AppSpacing.md),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          child: Container(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(AppRadius.xl),
+            ),
+            child: const Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Weekend picks',
+                        style: TextStyle(
+                          color: AppColors.accent,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                    ),
-                    const Icon(
-                      Icons.camera_alt,
-                      size: 27,
-                      color: Color(0xFF4C53A5),
-                    ),
-                  ],
-                ),
-              ),
-
-              // Categories Header
-              Container(
-                alignment: Alignment.centerLeft,
-                margin: const EdgeInsets.symmetric(
-                  vertical: 20,
-                  horizontal: 10,
-                ),
-                child: const Text(
-                  'Categories',
-                  style: TextStyle(
-                    fontSize: 25,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF4C53A5),
+                      SizedBox(height: 8),
+                      Text(
+                        'Temukan pilihan terbaik untuk harimu.',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-
-              // Categories Widget
-              const CategoriesWidget(),
-
-              // Best Selling Header
-              Container(
-                alignment: Alignment.centerLeft,
-                margin: const EdgeInsets.symmetric(
-                  vertical: 20,
-                  horizontal: 10,
-                ),
-                child: const Text(
-                  'Best Selling',
-                  style: TextStyle(
-                    fontSize: 25,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF4C53A5),
-                  ),
-                ),
-              ),
-
-              // Items Widget
-              ItemsWidget(),
-            ],
+                Icon(Icons.local_mall_outlined, size: 64, color: Colors.white),
+              ],
+            ),
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            AppSpacing.xl,
+            AppSpacing.md,
+            AppSpacing.sm,
+          ),
+          child: Text(
+            'Kategori',
+            style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          child: CategoriesWidget(
+            selected: widget.category,
+            onSelected: widget.onCategory,
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            AppSpacing.xl,
+            AppSpacing.md,
+            AppSpacing.sm,
+          ),
+          child: Text(
+            'Produk populer',
+            style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          child: ItemsWidget(
+            category: widget.category,
+            query: widget.search.text,
           ),
         ),
       ],
-    );
-  }
+    ),
+  );
 }

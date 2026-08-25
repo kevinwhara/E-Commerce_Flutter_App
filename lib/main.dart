@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'core/theme/app_theme.dart';
 import 'package:ui_ecommerce/pages/account_page.dart';
 import 'package:ui_ecommerce/pages/cart_page.dart';
 import 'package:ui_ecommerce/pages/home_page.dart';
@@ -6,9 +7,7 @@ import 'package:ui_ecommerce/pages/login_page.dart';
 import 'package:ui_ecommerce/pages/list_chat.dart';
 import 'package:ui_ecommerce/pages/detail_chat.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+void main() => runApp(const MyApp());
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -17,15 +16,16 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: '/',
+      theme: AppTheme.data,
+      initialRoute: '/login',
       routes: {
-        '/': (context) => const LoginPage(),
-        'cartPage': (context) => const CartPage(),
-        'accountPage': (context) => const AccountPage(),
-        'loginPage': (context) => const LoginPage(),
-        'ListChat': (context) => const ChatListPage(),
-        'DetailChat': (context) => ChatScreen(contactName: 'Nike Official'),
-
+        '/login': (context) => const LoginPage(),
+        '/': (context) => const Homepage(),
+        '/cart': (context) => const CartPage(),
+        '/account': (context) => const AccountPage(),
+        '/chat': (context) => const ChatListPage(),
+        '/chat/detail': (context) =>
+            const ChatScreen(contactName: 'Nike Official'),
       },
     );
   }
