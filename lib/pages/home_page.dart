@@ -6,7 +6,6 @@ import '../widgets/ItemsWidget.dart';
 import 'account_page.dart';
 import 'spherepay_page.dart';
 import 'wishlist_page.dart';
-import '../widgets/floating_pill_navbar.dart';
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
@@ -42,9 +41,36 @@ class _HomepageState extends State<Homepage> {
     ];
     return Scaffold(
       body: IndexedStack(index: index, children: pages),
-      bottomNavigationBar: FloatingPillNavbar(
-        currentIndex: index,
-        onItemSelected: (value) => setState(() => index = value),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: index,
+        onDestinationSelected: (value) => setState(() => index = value),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.grid_view_outlined),
+            selectedIcon: Icon(Icons.grid_view),
+            label: 'Categories',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.account_balance_wallet_outlined),
+            selectedIcon: Icon(Icons.account_balance_wallet),
+            label: 'SpherePay',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.favorite_border),
+            selectedIcon: Icon(Icons.favorite),
+            label: 'Wishlist',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
+        ],
       ),
     );
   }
