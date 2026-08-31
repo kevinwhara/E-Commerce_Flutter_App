@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/theme/app_theme.dart';
+import '../core/utils/currency.dart';
 import '../services/shop_state.dart';
 import '../widgets/app_image.dart';
 import 'spherepay_page.dart';
@@ -67,11 +68,12 @@ class CartPage extends StatelessWidget {
 
   void _checkout(BuildContext context) {
     String method = 'SpherePay';
+    final pageContext = context;
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
       builder: (sheetContext) => StatefulBuilder(
-        builder: (context, setSheetState) => Padding(
+        builder: (sheetContext, setSheetState) => Padding(
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -106,18 +108,32 @@ class CartPage extends StatelessWidget {
                     if (method == 'SpherePay' &&
                         !state.payWithWallet(state.total, 'Order SP Shop')) {
                       Navigator.pop(sheetContext);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: const Text('Insufficient SpherePay balance'),
-                          action: SnackBarAction(
-                            label: 'Top Up',
-                            onPressed: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const TopUpPage(),
-                              ),
-                            ),
+                      showDialog<void>(
+                        context: pageContext,
+                        barrierDismissible: true,
+                        builder: (dialogContext) => AlertDialog(
+                          title: const Text('Saldo SpherePay tidak cukup'),
+                          content: const Text(
+                            'Tambahkan saldo terlebih dahulu untuk melanjutkan pembayaran.',
                           ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(dialogContext),
+                              child: const Text('Tutup'),
+                            ),
+                            FilledButton(
+                              onPressed: () {
+                                Navigator.pop(dialogContext);
+                                Navigator.push(
+                                  pageContext,
+                                  MaterialPageRoute(
+                                    builder: (_) => const TopUpPage(),
+                                  ),
+                                );
+                              },
+                              child: const Text('Top Up'),
+                            ),
+                          ],
                         ),
                       );
                       return;
@@ -176,7 +192,7 @@ class _CartItem extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    '\$${item.product.price.toStringAsFixed(0)}',
+                    rupiah(item.product.price),
                     style: const TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w800,
@@ -235,7 +251,7 @@ class _SummaryRow extends StatelessWidget {
         ),
         const Spacer(),
         Text(
-          '\$${value.toStringAsFixed(2)}',
+          rupiah(value),
           style: TextStyle(
             fontWeight: strong ? FontWeight.w900 : FontWeight.w600,
             color: strong ? AppColors.primary : AppColors.text,

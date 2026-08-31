@@ -27,7 +27,7 @@ class ShopState extends ChangeNotifier {
   double get subtotal => cart
       .where((item) => item.selected)
       .fold(0, (sum, item) => sum + item.total);
-  double get shipping => subtotal == 0 || subtotal > 100 ? 0 : 8;
+  double get shipping => subtotal == 0 || subtotal > 100000 ? 0 : 8000;
   double get total => subtotal + shipping;
   bool isFavorite(Product product) => wishlist.contains(product.id);
 

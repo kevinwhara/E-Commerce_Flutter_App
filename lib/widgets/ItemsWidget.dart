@@ -27,6 +27,8 @@ class ItemsWidget extends StatelessWidget {
             : constraints.maxWidth >= 700
             ? 4
             : 2;
+        final cardWidth =
+            (constraints.maxWidth - ((columns - 1) * 12)) / columns;
         return GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -34,7 +36,7 @@ class ItemsWidget extends StatelessWidget {
             crossAxisCount: columns,
             crossAxisSpacing: 12,
             mainAxisSpacing: 12,
-            childAspectRatio: .65,
+            mainAxisExtent: cardWidth * 1.75,
           ),
           itemCount: visible.length,
           itemBuilder: (_, index) => ProductCard(

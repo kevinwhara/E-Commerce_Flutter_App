@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/theme/app_theme.dart';
+import '../core/utils/currency.dart';
 import '../models/product.dart';
 import '../services/shop_state.dart';
 import 'app_image.dart';
@@ -95,7 +96,9 @@ class ProductCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        '\$${product.price.toStringAsFixed(0)}',
+                        rupiah(product.price),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.w800,
                           color: AppColors.primary,

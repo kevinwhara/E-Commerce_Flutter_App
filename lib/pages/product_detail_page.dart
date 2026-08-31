@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/theme/app_theme.dart';
+import '../core/utils/currency.dart';
 import '../models/product.dart';
 import '../services/shop_state.dart';
 import '../widgets/app_image.dart';
@@ -60,7 +61,7 @@ class ProductDetailPage extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           Text(
-            '\$${product.price.toStringAsFixed(0)}',
+            rupiah(product.price),
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
               color: AppColors.primary,
               fontWeight: FontWeight.w900,

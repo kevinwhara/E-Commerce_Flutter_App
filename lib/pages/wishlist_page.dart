@@ -57,6 +57,8 @@ class WishlistPage extends StatelessWidget {
                 : constraints.maxWidth >= 650
                 ? 3
                 : 2;
+            final cardWidth =
+                (constraints.maxWidth - ((columns - 1) * 12)) / columns;
             return GridView.builder(
               padding: const EdgeInsets.all(AppSpacing.md),
               itemCount: saved.length,
@@ -64,7 +66,7 @@ class WishlistPage extends StatelessWidget {
                 crossAxisCount: columns,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
-                childAspectRatio: .65,
+                mainAxisExtent: cardWidth * 1.75,
               ),
               itemBuilder: (_, index) => ProductCard(
                 product: saved[index],
