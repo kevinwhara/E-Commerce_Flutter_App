@@ -36,7 +36,7 @@ class ProductCard extends StatelessWidget {
                       Positioned(
                         top: 8,
                         left: 8,
-                        child: _Tag(text: '-${product.discountPercent}%'),
+                        child: _Tag(text: '${product.discountPercent}% OFF'),
                       ),
                     Positioned(
                       top: 4,

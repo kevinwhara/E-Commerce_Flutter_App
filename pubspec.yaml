@@ -62,6 +62,7 @@ flutter:
   assets:
     - assets/images/
     - assets/images/AvatarImage.jpg
+    - assets/images/Logo/
     - assets/images/carts/
     - assets/images/categories/
     - assets/images/items/

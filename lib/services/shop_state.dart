@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import '../data/mock_catalog.dart';
 import '../models/product.dart';
+import '../models/wallet.dart';
 
 class ShopState extends ChangeNotifier {
   ShopState._();
@@ -8,6 +9,19 @@ class ShopState extends ChangeNotifier {
 
   final List<CartItem> cart = [];
   final Set<String> wishlist = {};
+  double walletBalance = 1250000;
+  final List<WalletTransaction> transactions = [
+    WalletTransaction(
+      id: 'SP1001',
+      type: TransactionType.topUp,
+      title: 'Top Up',
+      description: 'Saldo awal SpherePay',
+      amount: 1250000,
+      date: _initialDate,
+    ),
+  ];
+
+  static final _initialDate = DateTime.now();
 
   int get cartCount => cart.fold(0, (sum, item) => sum + item.quantity);
   double get subtotal => cart
@@ -60,4 +74,56 @@ class ShopState extends ChangeNotifier {
 
   List<Product> get favoriteProducts =>
       products.where((product) => wishlist.contains(product.id)).toList();
+
+  void topUp(double amount, String method) {
+    walletBalance += amount;
+    transactions.insert(
+      0,
+      WalletTransaction(
+        id: 'SP${DateTime.now().millisecondsSinceEpoch}',
+        type: TransactionType.topUp,
+        title: 'Top Up',
+        description: method,
+        amount: amount,
+        date: DateTime.now(),
+      ),
+    );
+    notifyListeners();
+  }
+
+  bool payWithWallet(double amount, String description) {
+    if (amount > walletBalance) return false;
+    walletBalance -= amount;
+    transactions.insert(
+      0,
+      WalletTransaction(
+        id: 'SP${DateTime.now().millisecondsSinceEpoch}',
+        type: TransactionType.purchase,
+        title: 'Purchase',
+        description: description,
+        amount: amount,
+        date: DateTime.now(),
+      ),
+    );
+    notifyListeners();
+    return true;
+  }
+
+  bool sendMoney(double amount, String recipient) {
+    if (amount > walletBalance) return false;
+    walletBalance -= amount;
+    transactions.insert(
+      0,
+      WalletTransaction(
+        id: 'SP${DateTime.now().millisecondsSinceEpoch}',
+        type: TransactionType.send,
+        title: 'Send Money',
+        description: 'Kepada $recipient',
+        amount: amount,
+        date: DateTime.now(),
+      ),
+    );
+    notifyListeners();
+    return true;
+  }
 }

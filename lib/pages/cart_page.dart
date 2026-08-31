@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_theme.dart';
 import '../services/shop_state.dart';
 import '../widgets/app_image.dart';
+import 'spherepay_page.dart';
 
 class CartPage extends StatelessWidget {
   const CartPage({super.key});
@@ -65,38 +66,73 @@ class CartPage extends StatelessWidget {
   }
 
   void _checkout(BuildContext context) {
+    String method = 'SpherePay';
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
-      builder: (_) => Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.check_circle_outline,
-              color: AppColors.success,
-              size: 56,
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              'Pesanan siap diproses',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(height: 8),
-            const Text('Ini adalah checkout lokal untuk demo UI aplikasi.'),
-            const SizedBox(height: 20),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: () {
-                  ShopState.instance.clearCart();
-                  Navigator.pop(context);
-                },
-                child: const Text('Buat pesanan'),
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (context, setSheetState) => Padding(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Pilih pembayaran',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
               ),
-            ),
-          ],
+              const SizedBox(height: 8),
+              RadioListTile<String>(
+                value: 'SpherePay',
+                groupValue: method,
+                onChanged: (value) => setSheetState(() => method = value!),
+                title: const Text('SpherePay'),
+                subtitle: Text(
+                  'Saldo ${rupiah(ShopState.instance.walletBalance)}',
+                ),
+              ),
+              RadioListTile<String>(
+                value: 'QRIS',
+                groupValue: method,
+                onChanged: (value) => setSheetState(() => method = value!),
+                title: const Text('QRIS'),
+                subtitle: const Text('Pembayaran mock untuk demo'),
+              ),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () {
+                    final state = ShopState.instance;
+                    if (method == 'SpherePay' &&
+                        !state.payWithWallet(state.total, 'Order SP Shop')) {
+                      Navigator.pop(sheetContext);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: const Text('Insufficient SpherePay balance'),
+                          action: SnackBarAction(
+                            label: 'Top Up',
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const TopUpPage(),
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                      return;
+                    }
+                    state.clearCart();
+                    Navigator.pop(sheetContext);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Pesanan berhasil dibuat')),
+                    );
+                  },
+                  child: const Text('Bayar dan buat pesanan'),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

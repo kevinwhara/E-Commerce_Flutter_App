@@ -4,7 +4,8 @@ import '../widgets/CategoriesWidget.dart';
 import '../widgets/HomeAppBar.dart';
 import '../widgets/ItemsWidget.dart';
 import 'account_page.dart';
-import 'cart_page.dart';
+import 'spherepay_page.dart';
+import 'wishlist_page.dart';
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
@@ -30,7 +31,12 @@ class _HomepageState extends State<Homepage> {
         category: category,
         onCategory: (value) => setState(() => category = value),
       ),
-      const CartPage(),
+      _CategoryContent(
+        onCategory: (value) => setState(() => category = value),
+        category: category,
+      ),
+      const SpherePayPage(),
+      const WishlistPage(),
       const AccountPage(),
     ];
     return Scaffold(
@@ -45,9 +51,19 @@ class _HomepageState extends State<Homepage> {
             label: 'Home',
           ),
           NavigationDestination(
-            icon: Icon(Icons.shopping_bag_outlined),
-            selectedIcon: Icon(Icons.shopping_bag),
-            label: 'Cart',
+            icon: Icon(Icons.grid_view_outlined),
+            selectedIcon: Icon(Icons.grid_view),
+            label: 'Categories',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.account_balance_wallet_outlined),
+            selectedIcon: Icon(Icons.account_balance_wallet),
+            label: 'SpherePay',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.favorite_border),
+            selectedIcon: Icon(Icons.favorite),
+            label: 'Wishlist',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
@@ -110,7 +126,7 @@ class _HomeContentState extends State<_HomeContent> {
                       Text(
                         'Weekend picks',
                         style: TextStyle(
-                          color: AppColors.accent,
+                          color: Colors.white70,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -169,6 +185,28 @@ class _HomeContentState extends State<_HomeContent> {
             query: widget.search.text,
           ),
         ),
+      ],
+    ),
+  );
+}
+
+class _CategoryContent extends StatelessWidget {
+  const _CategoryContent({required this.category, required this.onCategory});
+  final String? category;
+  final ValueChanged<String> onCategory;
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    child: ListView(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      children: [
+        const Text(
+          'Jelajahi kategori',
+          style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        CategoriesWidget(selected: category, onSelected: onCategory),
+        const SizedBox(height: AppSpacing.xl),
+        ItemsWidget(category: category),
       ],
     ),
   );

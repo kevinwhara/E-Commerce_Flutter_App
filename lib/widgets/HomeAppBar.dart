@@ -15,10 +15,18 @@ class HomeAppBar extends StatelessWidget {
     ),
     child: Row(
       children: [
-        const CircleAvatar(
-          radius: 24,
-          backgroundColor: AppColors.primarySoft,
-          backgroundImage: AssetImage('assets/images/AvatarImage.jpg'),
+        Container(
+          width: 46,
+          height: 46,
+          padding: const EdgeInsets.all(9),
+          decoration: BoxDecoration(
+            color: AppColors.primarySoft,
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
+          child: const Image(
+            image: AssetImage('assets/images/Logo/SphereRedLogo.png'),
+            fit: BoxFit.contain,
+          ),
         ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(

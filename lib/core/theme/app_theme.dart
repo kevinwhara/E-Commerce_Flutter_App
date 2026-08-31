@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 class AppColors {
   static const background = Color(0xFFFFFFFF);
   static const card = Color(0xFFF7F8FA);
-  static const primary = Color(0xFF52796F);
-  static const primarySoft = Color(0xFFE8F0EE);
+  static const primary = Color(0xFFE63946);
+  static const darkRed = Color(0xFFC92F3D);
+  static const primarySoft = Color(0xFFFDEBED);
+  static const verySoftRed = Color(0xFFFFF5F6);
   static const secondary = Color(0xFF64748B);
   static const accent = Color(0xFFE9CFA7);
   static const text = Color(0xFF1F2933);

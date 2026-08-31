@@ -59,6 +59,23 @@ class _AccountPageState extends State<AccountPage> {
               ),
             ]),
             const SizedBox(height: AppSpacing.lg),
+            _buildSectionTitle('Pembayaran'),
+            const SizedBox(height: AppSpacing.sm),
+            _buildMenuCard([
+              _MenuItem(
+                icon: Icons.account_balance_wallet_outlined,
+                title: 'SpherePay',
+                subtitle: 'Kelola saldo dan riwayat transaksi',
+                onTap: () => Navigator.pushNamed(context, '/spherepay'),
+              ),
+              _MenuItem(
+                icon: Icons.favorite_border_rounded,
+                title: 'Wishlist',
+                subtitle: 'Lihat produk yang kamu simpan',
+                onTap: () => Navigator.pushNamed(context, '/wishlist'),
+              ),
+            ]),
+            const SizedBox(height: AppSpacing.lg),
             _buildSectionTitle('Preferensi'),
             const SizedBox(height: AppSpacing.sm),
             _buildMenuCard([

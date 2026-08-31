@@ -23,7 +23,9 @@ class Product {
   final String description;
 
   int get discountPercent =>
-      oldPrice == null ? 0 : ((1 - price / oldPrice!) * 100).round();
+      oldPrice == null || oldPrice! <= 0 || price >= oldPrice!
+      ? 0
+      : (((oldPrice! - price) / oldPrice!) * 100).round().clamp(0, 100);
 }
 
 class CartItem {

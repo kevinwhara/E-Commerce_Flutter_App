@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/theme/app_theme.dart';
 import 'home_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -24,18 +25,27 @@ class _LoginPageState extends State<LoginPage> {
     return const Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Center(
+          child: Image(
+            image: AssetImage(
+              'assets/images/Logo/Sphere logo with tagline.png',
+            ),
+            width: 210,
+          ),
+        ),
+        SizedBox(height: 28),
         Text(
-          'Welcome Back!',
+          'Welcome back',
           style: TextStyle(
             fontSize: 32,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF4C53A5),
+            color: AppColors.text,
           ),
         ),
         SizedBox(height: 10),
         Text(
-          'Login to continue',
-          style: TextStyle(fontSize: 18, color: Color(0xFF4C53A5)),
+          'Masuk untuk melanjutkan belanja di SP Shop',
+          style: TextStyle(fontSize: 15, color: AppColors.muted),
         ),
       ],
     );
@@ -46,7 +56,7 @@ class _LoginPageState extends State<LoginPage> {
       controller: _emailController,
       decoration: InputDecoration(
         labelText: 'Email',
-        prefixIcon: const Icon(Icons.email, color: Color(0xFF4C53A5)),
+        prefixIcon: const Icon(Icons.email_outlined, color: AppColors.primary),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
       ),
       validator: (value) {
@@ -66,7 +76,7 @@ class _LoginPageState extends State<LoginPage> {
       controller: _passwordController,
       decoration: InputDecoration(
         labelText: 'Password',
-        prefixIcon: const Icon(Icons.lock, color: Color(0xFF4C53A5)),
+        prefixIcon: const Icon(Icons.lock_outline, color: AppColors.primary),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
       ),
       obscureText: true,
@@ -93,7 +103,7 @@ class _LoginPageState extends State<LoginPage> {
         }
       },
       style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF4C53A5),
+        backgroundColor: AppColors.primary,
         padding: const EdgeInsets.symmetric(horizontal: 80, vertical: 15),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       ),
@@ -111,7 +121,7 @@ class _LoginPageState extends State<LoginPage> {
       },
       child: const Text(
         "Don't have an account? Sign Up",
-        style: TextStyle(color: Color(0xFF4C53A5)),
+        style: TextStyle(color: AppColors.primary),
       ),
     );
   }
@@ -119,7 +129,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: AppColors.background,
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),

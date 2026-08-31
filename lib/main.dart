@@ -6,6 +6,8 @@ import 'package:ui_ecommerce/pages/home_page.dart';
 import 'package:ui_ecommerce/pages/login_page.dart';
 import 'package:ui_ecommerce/pages/list_chat.dart';
 import 'package:ui_ecommerce/pages/detail_chat.dart';
+import 'package:ui_ecommerce/pages/spherepay_page.dart';
+import 'package:ui_ecommerce/pages/wishlist_page.dart';
 
 void main() => runApp(const MyApp());
 
@@ -26,6 +28,8 @@ class MyApp extends StatelessWidget {
         '/chat': (context) => const ChatListPage(),
         '/chat/detail': (context) =>
             const ChatScreen(contactName: 'Nike Official'),
+        '/spherepay': (context) => const SpherePayPage(),
+        '/wishlist': (context) => const WishlistPage(),
       },
     );
   }
